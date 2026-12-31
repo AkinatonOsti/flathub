@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.AkinatonOsti.VRC-Super</id>
+  <name>VRC Super</name>
+  <summary>VRChat dashboard with integrated ALCOM project manager</summary>
+  <summary xml:lang="pt-BR">Painel do VRChat com gerenciador de projetos ALCOM integrado</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.akinatonosti">
+    <name>Akaos</name>
+  </developer>
+  <url type="homepage">https://github.com/AkinatonOsti/VRC-Super</url>
+  <url type="bugtracker">https://github.com/AkinatonOsti/VRC-Super/issues</url>
+  <url type="vcs-browser">https://github.com/AkinatonOsti/VRC-Super</url>
+  <description>
+    <p>
+      VRC Super is an unofficial desktop companion for VRChat. It brings your
+      profile, friends, avatars, worlds, favorites and news into one window,
+      with a complete ALCOM-style Unity/VPM project manager built in, so you
+      can create projects, install packages and manage repositories without a
+      separate tool.
+    </p>
+    <p>
+      A dedicated VR page shows the connected headset, including wireless
+      Steam Link sessions, remembers the last device, lets you switch the
+      active OpenXR runtime and recommends companion VR apps such as
+      Standable and OVR Advanced Settings, with the platforms each one
+      supports. The interface is localized in the same 15
+      languages as VRChat on Steam.
+    </p>
+    <p xml:lang="pt-BR">
+      O VRC Super é um companheiro desktop não-oficial para o VRChat. Ele
+      reúne perfil, amigos, avatares, mundos, favoritos e notícias em uma
+      janela só, com um gerenciador completo de projetos Unity/VPM no estilo
+      ALCOM integrado, para criar projetos, instalar pacotes e gerenciar
+      repositórios sem uma ferramenta separada.
+    </p>
+    <p xml:lang="pt-BR">
+      A página de RV mostra o headset conectado, inclusive sessões sem fio
+      do Steam Link, lembra o último dispositivo, permite trocar o runtime
+      OpenXR ativo e recomenda aplicativos companheiros de RV como
+      Standable e OVR Advanced Settings, com as plataformas de cada um. A interface é localizada nas mesmas 15 línguas do VRChat
+      na Steam.
+    </p>
+    <p>
+      VRC Super is not affiliated with VRChat Inc. It uses the unofficial
+      VRChat API, the same one used by the website.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.AkinatonOsti.VRC-Super.desktop</launchable>
+  <categories>
+    <category>Game</category>
+    <category>Network</category>
+  </categories>
+  <keywords>
+    <keyword>VRChat</keyword>
+    <keyword>ALCOM</keyword>
+    <keyword>Unity</keyword>
+    <keyword>VPM</keyword>
+    <keyword>VR</keyword>
+    <keyword>avatar</keyword>
+    <keyword>world</keyword>
+  </keywords>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/Homescreen.png</image>
+      <caption>Home with online friends, avatars and worlds</caption>
+      <caption xml:lang="pt-BR">Tela inicial com amigos online, avatares e mundos</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/Avatar.png</image>
+      <caption>Avatars: yours, favorites and public search</caption>
+      <caption xml:lang="pt-BR">Avatares: seus, favoritos e busca pública</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/Profile.png</image>
+      <caption>Discover worlds by category</caption>
+      <caption xml:lang="pt-BR">Descobrir mundos por categoria</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/AkinatonOsti/VRC-Super/main/packaging/flathub/screenshots/Alcom.png</image>
+      <caption>VR headset status, OpenXR runtime and recommended apps</caption>
+      <caption xml:lang="pt-BR">Status do headset de RV, runtime OpenXR e aplicativos recomendados</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="1.1.0" date="2026-12-31">
+      <description>
+        <p>Recommended VR apps, platform badges, autostart and keep-login options. On Flathub, updates arrive through Flathub itself.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-info">moderate</content_attribute>
+  </content_rating>
+  <provides>
+    <binary>vrc-super</binary>
+  </provides>
+</component>

@@ -1,0 +1,77 @@
+# Runtime GNOME (não freedesktop puro): o Tauri precisa do WebKitGTK
+# 4.1 + GTK3, que vêm no org.gnome.Platform; as extensões de SDK
+# rust-stable/node do freedesktop.
+id: io.github.AkinatonOsti.VRC-Super
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: vrc-super
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.node24
+finish-args:
+  # Janela (Wayland com fallback X11) e renderização da webview
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  # API do VRChat, notícias/status e download de pacotes VPM
+  - --share=network
+  # Projetos Unity/ALCOM do usuário (ler, criar, backup, instalar pacotes)
+  - --filesystem=~/ALCOM:create
+  - --filesystem=~/VRCHubBackups:create
+  # Configurações existentes do ALCOM/VCC para importar pastas e repositórios
+  - --filesystem=xdg-config/ALCOM:ro
+  # Detecção de Steam/SteamVR/Steam Link (logs e config, somente leitura)
+  - --filesystem=~/.steam:ro
+  - --filesystem=xdg-data/Steam:ro
+  # Runtime OpenXR ativo e caminhos do OpenVR
+  - --filesystem=xdg-config/openxr:ro
+  - --filesystem=xdg-config/openvr:ro
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/node24/bin
+  env:
+    CARGO_HOME: /run/build/vrc-super/cargo
+    CARGO_NET_OFFLINE: 'true'
+    XDG_CACHE_HOME: /run/build/vrc-super/flatpak-node/cache
+    npm_config_cache: /run/build/vrc-super/flatpak-node/npm-cache
+    npm_config_offline: 'true'
+modules:
+  - name: vrc-super
+    buildsystem: simple
+    sources:
+      - type: git
+        url: https://github.com/AkinatonOsti/VRC-Super.git
+        tag: v1.1.0
+        commit: 3ac1f43d49852fc5c9fa8690ac54639c94abd31d
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+      # Fontes offline geradas (ver scripts/gerar-fontes-offline.sh)
+      - cargo-sources.json
+      - node-sources.json
+      - type: file
+        path: io.github.AkinatonOsti.VRC-Super.desktop
+      - type: file
+        path: io.github.AkinatonOsti.VRC-Super.metainfo.xml
+      - type: file
+        path: io.github.AkinatonOsti.VRC-Super.png
+    build-commands:
+      # Cargo offline a partir das fontes vendorizadas
+      - mkdir -p src-tauri/.cargo
+      - |
+        cat > src-tauri/.cargo/config.toml <<'EOF'
+        [source.crates-io]
+        replace-with = "vendored-sources"
+        [source.vendored-sources]
+        directory = "/run/build/vrc-super/cargo/vendor"
+        EOF
+      # Frontend offline a partir do cache gerado pelo flatpak-node-generator
+      - npm ci --offline
+      - npm run build
+      # Binário Tauri sem bundler
+      - cargo build --release --offline --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
+      - install -Dm755 src-tauri/target/release/vrchub /app/bin/vrc-super
+      - install -Dm644 io.github.AkinatonOsti.VRC-Super.desktop /app/share/applications/io.github.AkinatonOsti.VRC-Super.desktop
+      - install -Dm644 io.github.AkinatonOsti.VRC-Super.metainfo.xml /app/share/metainfo/io.github.AkinatonOsti.VRC-Super.metainfo.xml
+      - install -Dm644 io.github.AkinatonOsti.VRC-Super.png /app/share/icons/hicolor/512x512/apps/io.github.AkinatonOsti.VRC-Super.png

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=VRC Super
+GenericName=VRChat Companion
+GenericName[pt_BR]=Companheiro do VRChat
+Comment=VRChat dashboard with integrated ALCOM project manager and VR status
+Comment[pt_BR]=Painel do VRChat com gerenciador de projetos ALCOM integrado e status de RV
+Exec=vrc-super
+Icon=io.github.AkinatonOsti.VRC-Super
+Terminal=false
+Categories=Game;Network;
+Keywords=VRChat;ALCOM;Unity;VPM;VR;avatar;world;
+StartupWMClass=vrc-super
